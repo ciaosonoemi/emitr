@@ -1,0 +1,334 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(to bottom, #87ceeb 0%, #e8f5e9 100%);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Sole animato */
+.sun {
+  position: fixed;
+  top: 50px;
+  right: 100px;
+  width: 120px;
+  height: 120px;
+  background: radial-gradient(circle, #ffd700 0%, #ffed4e 50%, transparent 70%);
+  border-radius: 50%;
+  animation: glow 3s ease-in-out infinite;
+  z-index: 0;
+}
+
+@keyframes glow {
+  0%, 100% { 
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% { 
+    transform: scale(1.1);
+    opacity: 1;
+  }
+}
+
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+  position: relative;
+  z-index: 1;
+}
+
+#tree {
+  max-width: 800px;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.2));
+}
+
+/* Animazione tronco e rami */
+.trunk, .branch {
+  animation: grow 2s ease-out;
+}
+
+@keyframes grow {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Foglie interattive */
+.leaf-group {
+  cursor: pointer;
+  transition: all 0.3s ease;
+  animation: fadeIn 1s ease-in forwards;
+  opacity: 0;
+}
+
+.leaf-group:nth-child(5) { animation-delay: 0.3s; }
+.leaf-group:nth-child(6) { animation-delay: 0.5s; }
+.leaf-group:nth-child(7) { animation-delay: 0.7s; }
+.leaf-group:nth-child(8) { animation-delay: 0.4s; }
+.leaf-group:nth-child(9) { animation-delay: 0.6s; }
+.leaf-group:nth-child(10) { animation-delay: 0.8s; }
+.leaf-group:nth-child(11) { animation-delay: 0.2s; }
+.leaf-group:nth-child(12) { animation-delay: 0.9s; }
+.leaf-group:nth-child(13) { animation-delay: 1s; }
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
+}
+
+.leaf-group:hover {
+  transform: scale(1.15);
+  filter: brightness(1.2) drop-shadow(0 0 10px rgba(139, 195, 74, 0.6));
+}
+
+.leaf {
+  transition: all 0.3s ease;
+}
+
+.leaf-group:hover .leaf {
+  animation: wiggle 0.5s ease;
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-5deg); }
+  75% { transform: rotate(5deg); }
+}
+
+.leaf-text {
+  fill: white;
+  font-size: 14px;
+  font-weight: bold;
+  text-anchor: middle;
+  pointer-events: none;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+}
+
+/* Foglie decorative */
+.leaf-deco {
+  opacity: 0.7;
+  animation: sway 4s ease-in-out infinite;
+}
+
+.leaf-deco:nth-of-type(1) { animation-delay: 0s; }
+.leaf-deco:nth-of-type(2) { animation-delay: 1.3s; }
+.leaf-deco:nth-of-type(3) { animation-delay: 2.6s; }
+
+@keyframes sway {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  50% { transform: translateX(5px) rotate(3deg); }
+}
+
+/* Piantine */
+.plant {
+  animation: plantGrow 2s ease-out forwards, plantSway 3s ease-in-out infinite 2s;
+  transform-origin: bottom;
+}
+
+@keyframes plantGrow {
+  from {
+    opacity: 0;
+    transform: scaleY(0);
+  }
+  to {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+@keyframes plantSway {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(2deg); }
+}
+
+/* Sezioni contenuto */
+.content-section {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  animation: fadeInBg 0.3s ease;
+}
+
+.content-section.active {
+  display: flex;
+}
+
+@keyframes fadeInBg {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.content-box {
+  background: linear-gradient(135deg, #f1f8e9 0%, #c5e1a5 100%);
+  border-radius: 20px;
+  padding: 40px;
+  max-width: 700px;
+  width: 90%;
+  max-height: 80vh;
+  position: relative;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+  animation: slideIn 0.4s ease;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateY(-50px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.close-btn {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 30px;
+  cursor: pointer;
+  color: #558b2f;
+  transition: all 0.3s;
+}
+
+.close-btn:hover {
+  transform: rotate(90deg);
+  color: #33691e;
+}
+
+.content-box h2 {
+  color: #2e7d32;
+  margin-bottom: 20px;
+  font-size: 32px;
+}
+
+.scroll-content {
+  max-height: calc(80vh - 120px);
+  overflow-y: auto;
+  padding-right: 10px;
+}
+
+.scroll-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.scroll-content::-webkit-scrollbar-track {
+  background: rgba(139, 195, 74, 0.2);
+  border-radius: 10px;
+}
+
+.scroll-content::-webkit-scrollbar-thumb {
+  background: #7cb342;
+  border-radius: 10px;
+}
+
+/* Cards progetti */
+.project-card {
+  background: white;
+  padding: 20px;
+  margin: 15px 0;
+  border-radius: 15px;
+  border-left: 5px solid #66bb6a;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+}
+
+.project-card:hover {
+  transform: translateX(10px);
+}
+
+.project-card h3 {
+  color: #388e3c;
+  margin-bottom: 10px;
+}
+
+/* About section */
+.content-box ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.content-box ul li {
+  padding: 10px;
+  margin: 8px 0;
+  background: rgba(129, 199, 132, 0.3);
+  border-radius: 8px;
+  padding-left: 15px;
+}
+
+.content-box ul li:before {
+  content: "🌱 ";
+  margin-right: 10px;
+}
+
+/* Inspo grid */
+.inspo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.inspo-card {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  text-align: center;
+  font-size: 18px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.inspo-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+  background: linear-gradient(135deg, #a5d6a7 0%, #66bb6a 100%);
+  color: white;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .sun {
+    width: 80px;
+    height: 80px;
+    top: 30px;
+    right: 30px;
+  }
+
+  .content-box {
+    padding: 25px;
+  }
+
+  .content-box h2 {
+    font-size: 24px;
+  }
+
+  .leaf-text {
+    font-size: 11px;
+  }
+}

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Il Mio Portfolio Verde</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="sun"></div>
+
+  <div class="container">
+    <svg id="tree" viewBox="0 0 800 900" xmlns="http://www.w3.org/2000/svg">
+      <!-- Tronco -->
+      <rect x="370" y="500" width="60" height="400" rx="10" fill="#5c4033" class="trunk"/>
+
+      <!-- Rami principali -->
+      <path d="M400 500 Q350 450 320 400" stroke="#6b4f3a" stroke-width="15" fill="none" class="branch"/>
+      <path d="M400 500 Q450 450 480 400" stroke="#6b4f3a" stroke-width="15" fill="none" class="branch"/>
+      <path d="M400 550 Q300 520 250 480" stroke="#6b4f3a" stroke-width="12" fill="none" class="branch"/>
+      <path d="M400 550 Q500 520 550 480" stroke="#6b4f3a" stroke-width="12" fill="none" class="branch"/>
+
+      <!-- Foglie cliccabili - PROGETTI (sinistra, verdi scure) -->
+      <g class="leaf-group" data-section="progetti">
+        <ellipse cx="320" cy="400" rx="45" ry="35" fill="#2d5016" class="leaf" transform="rotate(-20 320 400)"/>
+        <text x="320" cy="405" class="leaf-text">Progetti</text>
+      </g>
+
+      <g class="leaf-group" data-section="progetti">
+        <ellipse cx="280" cy="440" rx="40" ry="30" fill="#3a6b1f" class="leaf" transform="rotate(15 280 440)"/>
+      </g>
+
+      <g class="leaf-group" data-section="progetti">
+        <ellipse cx="250" cy="480" rx="38" ry="28" fill="#4a7c2f" class="leaf" transform="rotate(-10 250 480)"/>
+      </g>
+
+      <!-- Foglie cliccabili - SU DI ME (centro/destra, verdi chiare) -->
+      <g class="leaf-group" data-section="about">
+        <ellipse cx="480" cy="400" rx="45" ry="35" fill="#6b9b37" class="leaf" transform="rotate(20 480 400)"/>
+        <text x="480" cy="405" class="leaf-text">Su di Me</text>
+      </g>
+
+      <g class="leaf-group" data-section="about">
+        <ellipse cx="520" cy="440" rx="40" ry="30" fill="#7cb342" class="leaf" transform="rotate(-15 520 440)"/>
+      </g>
+
+      <g class="leaf-group" data-section="about">
+        <ellipse cx="550" cy="480" rx="38" ry="28" fill="#8bc34a" class="leaf" transform="rotate(10 550 480)"/>
+      </g>
+
+      <!-- Foglie cliccabili - INSPO (centro superiore, verde lime) -->
+      <g class="leaf-group" data-section="inspo">
+        <ellipse cx="400" cy="350" rx="50" ry="38" fill="#9ccc65" class="leaf"/>
+        <text x="400" cy="355" class="leaf-text">Inspo</text>
+      </g>
+
+      <g class="leaf-group" data-section="inspo">
+        <ellipse cx="360" cy="380" rx="42" ry="32" fill="#aed581" class="leaf" transform="rotate(-25 360 380)"/>
+      </g>
+
+      <g class="leaf-group" data-section="inspo">
+        <ellipse cx="440" cy="380" rx="42" ry="32" fill="#c5e1a5" class="leaf" transform="rotate(25 440 380)"/>
+      </g>
+
+      <!-- Foglie decorative aggiuntive -->
+      <ellipse cx="340" cy="460" rx="35" ry="26" fill="#558b2f" class="leaf-deco" transform="rotate(5 340 460)"/>
+      <ellipse cx="460" cy="460" rx="35" ry="26" fill="#689f38" class="leaf-deco" transform="rotate(-5 460 460)"/>
+      <ellipse cx="400" cy="420" rx="38" ry="30" fill="#7cb342" class="leaf-deco"/>
+
+      <!-- Piantine particolari alla base -->
+      <g class="plant">
+        <path d="M200 850 Q190 820 200 800 M200 850 Q210 820 200 800" stroke="#4caf50" stroke-width="3" fill="none"/>
+        <circle cx="200" cy="795" r="8" fill="#ffeb3b"/>
+      </g>
+
+      <g class="plant">
+        <path d="M600 870 Q590 840 600 820 M600 870 Q610 840 600 820" stroke="#66bb6a" stroke-width="3" fill="none"/>
+        <circle cx="600" cy="815" r="6" fill="#ff5722"/>
+      </g>
+
+      <g class="plant">
+        <path d="M150 880 L150 840 M150 860 L135 850 M150 860 L165 850" stroke="#81c784" stroke-width="2" fill="none"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- Sezioni contenuto -->
+  <div class="content-section" id="progetti-section">
+    <div class="content-box">
+      <span class="close-btn">✕</span>
+      <h2>🌱 I Miei Progetti</h2>
+      <div class="scroll-content">
+        <div class="project-card">
+          <h3>Progetto 1</h3>
+          <p>Descrizione del tuo primo progetto meraviglioso legato all'agricoltura e tecnologia.</p>
+        </div>
+        <div class="project-card">
+          <h3>Progetto 2</h3>
+          <p>Un altro progetto interessante che mostra le tue competenze in Python e AI.</p>
+        </div>
+        <div class="project-card">
+          <h3>Progetto 3</h3>
+          <p>Qualcosa legato alla microbiologia del suolo o alle tecnologie agrarie.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="content-section" id="about-section">
+    <div class="content-box">
+      <span class="close-btn">✕</span>
+      <h2>🌿 Su di Me</h2>
+      <div class="scroll-content">
+        <p>Ciao! Sono uno studente di Tecnologie Agrarie appassionato di programmazione, AI e microbiologia del suolo.</p>
+        <p>Studio all'Università di Bologna e mi piace esplorare l'intersezione tra natura e tecnologia.</p>
+        <h3>Competenze</h3>
+        <ul>
+          <li>Python & Machine Learning</li>
+          <li>Agronomia e Microbiologia</li>
+          <li>Web Development</li>
+          <li>Analisi Dati Agricoli</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="content-section" id="inspo-section">
+    <div class="content-box">
+      <span class="close-btn">✕</span>
+      <h2>✨ Inspo</h2>
+      <div class="scroll-content">
+        <p>Le mie fonti di ispirazione e cose che mi appassionano:</p>
+        <div class="inspo-grid">
+          <div class="inspo-card">📸 Fotografia</div>
+          <div class="inspo-card">🏄‍♂️ Surf</div>
+          <div class="inspo-card">🌸 Orchidee</div>
+          <div class="inspo-card">🔬 Scienza</div>
+          <div class="inspo-card">💻 Coding</div>
+          <div class="inspo-card">🌍 Natura</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
